@@ -1,0 +1,15 @@
+{
+  "name": "merdo-wallet",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Merdo Wallet offline Arabic personal finance app",
+  "scripts": {
+    "build": "echo Static app ready"
+  },
+  "dependencies": {
+    "@capacitor/core": "^6.1.2"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^6.1.2"
+  }
+}

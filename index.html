@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#070b10">
+<title>Merdo Wallet</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;600;700;800&display=swap');
+:root{
+ --bg:#070b10;--panel:#0d141d;--panel2:#111c28;--line:rgba(202,225,244,.11);
+ --text:#edf5fc;--muted:#91a4b7;--teal:#009f94;--teal2:#36c9bd;
+ --ice:#dcecf8;--blue:#8dbfe8;--red:#ff7f8e;--green:#67d8b1;
+ --radius:22px;--shadow:0 16px 40px rgba(0,0,0,.22)
+}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 80% -20%,rgba(141,191,232,.12),transparent 40%),var(--bg);color:var(--text);font-family:'Tajawal',system-ui,sans-serif;min-height:100vh}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+.app{max-width:760px;margin:auto;padding:16px 15px calc(100px + env(safe-area-inset-bottom))}
+header{display:flex;align-items:center;justify-content:space-between;padding:10px 2px 20px}
+.brand{display:flex;align-items:center;gap:11px}
+.mark{width:42px;height:42px;border-radius:14px;background:linear-gradient(145deg,#172631,#091116);border:1px solid rgba(0,159,148,.38);display:grid;place-items:center}
+.mark svg{width:25px;height:25px}
+.brand h1{font-size:18px;margin:0;font-weight:800;letter-spacing:.2px}
+.brand p{font-size:11px;margin:2px 0 0;color:var(--muted);letter-spacing:1.6px;direction:ltr}
+.iconbtn{width:42px;height:42px;border-radius:14px;border:1px solid var(--line);background:#101923;color:var(--ice);display:grid;place-items:center}
+.iconbtn svg{width:19px;height:19px}
+.balance{position:relative;overflow:hidden;padding:22px;border-radius:26px;background:linear-gradient(135deg,#142430 0%,#0d171f 55%,#101b25 100%);border:1px solid rgba(141,191,232,.2);box-shadow:var(--shadow);margin-bottom:14px}
+.balance:after{content:"";position:absolute;inset:auto -60px -100px auto;width:230px;height:230px;border:1px solid rgba(0,159,148,.15);border-radius:50%;box-shadow:0 0 0 22px rgba(0,159,148,.025),0 0 0 46px rgba(0,159,148,.02);pointer-events:none}
+.balance .eyebrow{font-size:13px;color:#b8cbdc;display:flex;gap:7px;align-items:center}
+.balance .amount{font-size:clamp(30px,8vw,42px);font-weight:800;margin:10px 0 2px;letter-spacing:-.7px;direction:ltr;text-align:right}
+.currency{font-size:12px;color:#9eb3c5}
+.balancefoot{display:flex;justify-content:space-between;align-items:center;margin-top:20px;gap:12px}
+.balancefoot span{font-size:12px;color:#a8bdce}
+.monthpill{font-size:11px;padding:7px 10px;border:1px solid rgba(220,236,248,.12);border-radius:10px;color:#d4e4f0;background:rgba(255,255,255,.025)}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:18px}
+.stat{padding:15px;border-radius:18px;border:1px solid var(--line);background:linear-gradient(150deg,rgba(20,31,43,.9),rgba(12,18,26,.94));min-width:0}
+.stathead{display:flex;align-items:center;gap:9px;color:var(--muted);font-size:12px}
+.staticon{width:30px;height:30px;border-radius:10px;background:rgba(0,159,148,.09);color:var(--teal2);display:grid;place-items:center}
+.staticon svg{width:16px;height:16px}
+.statnum{font-size:20px;font-weight:800;margin-top:10px;direction:ltr;text-align:right;overflow-wrap:anywhere}
+.statnum.income{color:var(--green)}.statnum.expense{color:var(--red)}.statnum.debt{color:var(--blue)}
+.sectionhead{display:flex;align-items:center;justify-content:space-between;margin:20px 2px 12px}
+.sectionhead h2{margin:0;font-size:17px;font-weight:800}
+.sectionhead button{background:none;border:0;color:var(--teal2);font-size:12px}
+.actions{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.action{padding:13px 5px 11px;background:#101923;border:1px solid var(--line);border-radius:17px;color:var(--text);display:flex;flex-direction:column;align-items:center;gap:9px;transition:transform .18s,border-color .18s,background .18s}
+.action:active{transform:scale(.96);background:#142430}
+.action svg{width:21px;height:21px;color:var(--teal2)}
+.action span{font-size:11px;font-weight:600}
+.panel{background:rgba(13,20,29,.92);border:1px solid var(--line);border-radius:20px;padding:14px}
+.transactions{display:flex;flex-direction:column;gap:2px}
+.tx{display:flex;align-items:center;gap:11px;padding:12px 3px;border-bottom:1px solid rgba(202,225,244,.065)}
+.tx:last-child{border-bottom:0}
+.txicon{width:39px;height:39px;flex-shrink:0;border-radius:13px;display:grid;place-items:center;background:#14212c;color:#b6cfe2}
+.txicon svg{width:18px;height:18px}
+.txmain{flex:1;min-width:0}
+.txname{font-size:13px;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.txmeta{font-size:11px;color:var(--muted);margin-top:4px}
+.txamount{font-size:13px;font-weight:800;direction:ltr;white-space:nowrap}
+.txamount.plus{color:var(--green)}.txamount.minus{color:var(--red)}
+.empty{text-align:center;padding:25px 10px;color:var(--muted);font-size:13px}
+.bottomnav{position:fixed;bottom:0;left:0;right:0;z-index:5;padding:9px 10px calc(9px + env(safe-area-inset-bottom));background:rgba(7,11,16,.91);backdrop-filter:blur(18px);border-top:1px solid var(--line);display:flex;justify-content:center}
+.navinner{width:min(760px,100%);display:grid;grid-template-columns:repeat(4,1fr);gap:5px}
+.navbtn{border:0;background:transparent;color:#73879a;border-radius:13px;padding:7px 2px;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:10px}
+.navbtn svg{width:19px;height:19px}
+.navbtn.active{color:var(--teal2);background:rgba(0,159,148,.09)}
+.screen{display:none;animation:enter .22s ease-out}.screen.active{display:block}
+@keyframes enter{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+.toolbar{display:flex;gap:8px;margin:10px 0}
+.field{display:flex;flex-direction:column;gap:6px;margin:11px 0}
+.field label{font-size:12px;color:#a9bdce}
+.field input,.field select,.field textarea{width:100%;padding:12px 13px;background:#080e14;color:var(--text);border:1px solid rgba(202,225,244,.13);border-radius:13px;outline:none}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:rgba(0,159,148,.65);box-shadow:0 0 0 3px rgba(0,159,148,.08)}
+.primary{width:100%;border:1px solid rgba(0,159,148,.4);border-radius:14px;background:linear-gradient(135deg,#087e76,#009f94);color:white;padding:13px;font-weight:800;margin-top:8px;transition:filter .15s,transform .15s}
+.primary:active{transform:scale(.985);filter:brightness(.92)}
+.secondary{border:1px solid var(--line);background:#111b26;color:var(--text);border-radius:13px;padding:11px 13px}
+.danger{color:var(--red)}
+.chiprow{display:flex;gap:7px;flex-wrap:wrap;margin:8px 0}
+.chip{border:1px solid var(--line);border-radius:11px;padding:8px 11px;background:#101923;color:#b7c8d8;font-size:12px}
+.chip.active{border-color:rgba(0,159,148,.5);color:var(--teal2);background:rgba(0,159,148,.08)}
+.goal{padding:14px;border:1px solid var(--line);border-radius:17px;background:#101923;margin-bottom:9px}
+.goalrow{display:flex;justify-content:space-between;gap:8px;align-items:center}
+.goalname{font-weight:800;font-size:14px}.goalamount{font-size:12px;color:var(--muted)}
+.progress{height:6px;border-radius:99px;background:#263340;overflow:hidden;margin:12px 0 8px}
+.progress span{display:block;height:100%;background:linear-gradient(90deg,#087e76,#36c9bd);border-radius:99px;transition:width .4s}
+.goalfoot{display:flex;justify-content:space-between;color:var(--muted);font-size:11px}
+.modalback{position:fixed;inset:0;background:rgba(0,0,0,.65);z-index:10;display:none;align-items:flex-end;justify-content:center;padding:10px}
+.modalback.show{display:flex}
+.modal{width:min(560px,100%);max-height:88vh;overflow:auto;background:#0d151e;border:1px solid rgba(202,225,244,.15);border-radius:24px;padding:19px;animation:rise .2s ease-out}
+@keyframes rise{from{transform:translateY(18px);opacity:.7}to{transform:translateY(0);opacity:1}}
+.modalhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.modalhead h3{margin:0;font-size:18px}
+.close{border:0;background:transparent;color:var(--muted);font-size:24px}
+.toast{position:fixed;bottom:92px;left:50%;transform:translateX(-50%);background:#14252d;border:1px solid rgba(0,159,148,.35);padding:11px 16px;border-radius:14px;font-size:12px;z-index:20;display:none;box-shadow:var(--shadow);max-width:90%;text-align:center}
+.toast.show{display:block;animation:enter .2s}
+.listitem{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 0;border-bottom:1px solid var(--line)}
+.listitem:last-child{border-bottom:0}
+.smallbtn{border:1px solid var(--line);background:#111b26;color:#bcd0df;border-radius:9px;padding:6px 9px;font-size:11px}
+@media(min-width:600px){.actions{gap:12px}.action{padding:17px}.stats{grid-template-columns:repeat(4,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+<div class="app">
+<header>
+ <div class="brand">
+  <div class="mark"><svg viewBox="0 0 32 32" fill="none" aria-label="Merdo Zone mark"><path d="M4 24V8L13 17L22 8V24" stroke="#D9DEE4" stroke-width="3" stroke-linecap="square"/><path d="M15 24L28 11V24H15Z" stroke="#009F94" stroke-width="3" stroke-linejoin="miter"/></svg></div>
+  <div><h1>Merdo Wallet</h1><p>MERDO ZONE</p></div>
+ </div>
+ <button class="iconbtn" id="backupTop" title="النسخ الاحتياطي"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3v12m-5-5 5 5 5-5M4 17v4h16v-4"/></svg></button>
+</header>
+
+<section class="screen active" id="home">
+ <div class="balance">
+  <div class="eyebrow"><span>الرصيد المتاح</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#36c9bd" stroke-width="2"><path d="M3 7h18v13H3zM3 7l3-4h12l3 4M16 13h5"/></svg></div>
+  <div class="amount" id="balance">0</div><div class="currency">ريال يمني</div>
+  <div class="balancefoot"><span id="monthLabel">ملخص الشهر</span><span class="monthpill" id="monthNet">صافي 0 ر.ي</span></div>
+ </div>
+ <div class="stats">
+  <div class="stat"><div class="stathead"><span class="staticon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 19V5m-6 6 6-6 6 6"/></svg></span>إجمالي الدخل</div><div class="statnum income" id="incomeTotal">0</div></div>
+  <div class="stat"><div class="stathead"><span class="staticon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14m-6-6 6 6 6-6"/></svg></span>إجمالي الصرف</div><div class="statnum expense" id="expenseTotal">0</div></div>
+  <div class="stat"><div class="stathead"><span class="staticon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18"/></svg></span>ديون عليّ</div><div class="statnum debt" id="owedTotal">0</div></div>
+  <div class="stat"><div class="stathead"><span class="staticon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 17l6-6 4 4 8-9"/><path d="M15 6h6v6"/></svg></span>ديون لي</div><div class="statnum debt" id="lentTotal">0</div></div>
+ </div>
+ <div class="sectionhead"><h2>إضافة سريعة</h2></div>
+ <div class="actions">
+  <button class="action" data-action="income"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 19V5m-5 6 5-6 5 6"/></svg><span>إضافة دخل</span></button>
+  <button class="action" data-action="expense"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 5v14m-5-6 5 6 5-6"/></svg><span>إضافة صرف</span></button>
+  <button class="action" data-action="debt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18M8 15h3"/></svg><span>إضافة دين</span></button>
+  <button class="action" data-action="goal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg><span>هدف ادخار</span></button>
+ </div>
+ <div class="sectionhead"><h2>آخر العمليات</h2><button data-nav="history">عرض السجل</button></div>
+ <div class="panel"><div class="transactions" id="recent"></div></div>
+ <div class="sectionhead"><h2>أهداف الادخار</h2><button data-nav="goals">كل الأهداف</button></div>
+ <div id="homeGoals"></div>
+</section>
+
+<section class="screen" id="history">
+ <div class="sectionhead"><h2>سجل العمليات</h2><button id="exportCsv">تصدير CSV</button></div>
+ <div class="toolbar"><input id="search" class="field" style="margin:0;flex:1" placeholder="ابحث عن عملية..." aria-label="بحث"/><select id="filter" class="secondary"><option value="all">الكل</option><option value="income">دخل</option><option value="expense">صرف</option></select></div>
+ <div class="panel"><div class="transactions" id="historyList"></div></div>
+</section>
+
+<section class="screen" id="debts">
+ <div class="sectionhead"><h2>إدارة الديون</h2><button id="addDebtBtn">+ دين جديد</button></div>
+ <div class="chiprow"><button class="chip active" data-debt-filter="owed">ديون عليّ</button><button class="chip" data-debt-filter="lent">ديون لي</button></div>
+ <div class="panel" id="debtList"></div>
+</section>
+
+<section class="screen" id="goals">
+ <div class="sectionhead"><h2>أهداف الادخار</h2><button id="addGoalBtn">+ هدف جديد</button></div>
+ <div id="goalsList"></div>
+</section>
+
+<section class="screen" id="settings">
+ <div class="sectionhead"><h2>الإعدادات والبيانات</h2></div>
+ <div class="panel">
+  <div class="listitem"><div><strong>العملة</strong><div class="txmeta">الريال اليمني (ر.ي)</div></div><span class="monthpill">YER</span></div>
+  <div class="listitem"><div><strong>نسخة احتياطية</strong><div class="txmeta">حفظ بياناتك في ملف JSON</div></div><button class="smallbtn" id="backupBtn">إنشاء</button></div>
+  <div class="listitem"><div><strong>استعادة البيانات</strong><div class="txmeta">استيراد نسخة احتياطية محفوظة</div></div><button class="smallbtn" id="restoreBtn">استعادة</button><input id="restoreFile" type="file" accept=".json,application/json" hidden></div>
+  <div class="listitem"><div><strong>حذف جميع البيانات</strong><div class="txmeta danger">إجراء لا يمكن التراجع عنه</div></div><button class="smallbtn danger" id="clearBtn">حذف</button></div>
+  <div class="listitem"><div><strong>Merdo Wallet</strong><div class="txmeta">Merdo Zone Edition · يعمل دون إنترنت</div></div><span class="monthpill">v1.0</span></div>
+ </div>
+ <div class="sectionhead"><h2>ملاحظة</h2></div>
+ <div class="panel" style="color:var(--muted);font-size:12px;line-height:1.9">بياناتك محفوظة محليًا على هذا الجهاز. أنشئ نسخة احتياطية بانتظام واحفظها في مكان آمن. حذف بيانات المتصفح أو التطبيق قد يؤدي إلى فقدان السجلات إذا لم توجد نسخة احتياطية.</div>
+</section>
+</div>
+
+<nav class="bottomnav"><div class="navinner">
+<button class="navbtn active" data-nav="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m3 10 9-7 9 7v10h-6v-6H9v6H3z"/></svg>الرئيسية</button>
+<button class="navbtn" data-nav="history"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 5h16M4 10h16M4 15h10M4 20h10"/></svg>السجل</button>
+<button class="navbtn" data-nav="debts"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18"/></svg>الديون</button>
+<button class="navbtn" data-nav="settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1-1.8 1.8-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.5v.2h-2.6v-.2a1.7 1.7 0 0 0-1-1.5 1.7 1.7 0 0 0-1.9.3l-.1.1-1.8-1.8.1-.1a1.7 1.7 0 0 0 .3-1.9 1.7 1.7 0 0 0-1.5-1H6.3v-2.6h.2a1.7 1.7 0 0 0 1.5-1 1.7 1.7 0 0 0-.3-1.9l-.1-.1 1.8-1.8.1.1a1.7 1.7 0 0 0 1.9.3 1.7 1.7 0 0 0 1-1.5v-.2h2.6v.2a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.9-.3l.1-.1 1.8 1.8-.1.1a1.7 1.7 0 0 0-.3 1.9 1.7 1.7 0 0 0 1.5 1h.2v2.6h-.2a1.7 1.7 0 0 0-1.5 1z"/></svg>الإعدادات</button>
+</div></nav>
+
+<div class="modalback" id="modalBack"><div class="modal" role="dialog" aria-modal="true"><div class="modalhead"><h3 id="modalTitle">إضافة عملية</h3><button class="close" id="closeModal" aria-label="إغلاق">×</button></div><div id="modalBody"></div></div></div>
+<div class="toast" id="toast"></div>
+<script>
+'use strict';
+const KEY='merdo_wallet_data_v1';
+const CATS={income:['مصروف يومي','مصروف الجامعة','كتابة على الكمبيوتر','عمل إضافي','دخل آخر'],expense:['الأكل','الجامعة','المواصلات','الإنترنت','الهاتف','الترفيه','المشتريات الشخصية','العائلة','أخرى']};
+let data={transactions:[],debts:[],goals:[],categories:{income:[...CATS.income],expense:[...CATS.expense]}};
+let debtFilter='owed';
+const $=id=>document.getElementById(id);
+const fmt=n=>Math.round(Number(n)||0).toLocaleString('en-US');
+const dateNow=()=>new Date().toISOString().slice(0,10);
+function safeLoad(){try{const raw=localStorage.getItem(KEY);if(raw){const parsed=JSON.parse(raw);if(parsed&&Array.isArray(parsed.transactions)&&Array.isArray(parsed.debts)&&Array.isArray(parsed.goals)){data={...data,...parsed};}}}catch(e){console.warn('Local data unreadable');}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(data));render();}catch(e){toast('تعذر الحفظ. قد تكون مساحة التخزين ممتلئة.');}}
+function uid(){return (crypto&&crypto.randomUUID)?crypto.randomUUID():Date.now().toString(36)+Math.random().toString(36).slice(2,8);}
+function toast(msg){const t=$('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2500);}
+function sum(arr,fn){return arr.reduce((a,x)=>a+fn(x),0);}
+function txIncome(){return sum(data.transactions.filter(t=>t.type==='income'),t=>t.amount);}
+function txExpense(){return sum(data.transactions.filter(t=>t.type==='expense'),t=>t.amount);}
+function owed(){return sum(data.debts.filter(d=>d.kind==='owed'),d=>Math.max(0,d.amount-d.paid));}
+function lent(){return sum(data.debts.filter(d=>d.kind==='lent'),d=>Math.max(0,d.amount-d.paid));}
+function balance(){return txIncome()-txExpense()-sum(data.debts.filter(d=>d.kind==='owed'),d=>d.paid)+sum(data.debts.filter(d=>d.kind==='lent'),d=>d.paid);}
+function monthTransactions(){const m=dateNow().slice(0,7);return data.transactions.filter(t=>t.date.startsWith(m));}
+function iconFor(type){return type==='income'?'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 19V5m-5 6 5-6 5 6"/></svg>':type==='expense'?'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 5v14m-5-6 5 6 5-6"/></svg>':'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/></svg>';}
+function txRow(t,editable=false){const plus=t.type==='income';return `<div class="tx"><div class="txicon">${iconFor(t.type)}</div><div class="txmain"><div class="txname">${esc(t.title||t.category||'عملية')}</div><div class="txmeta">${esc(t.category||'')} · ${esc(t.date||'')}</div></div><div class="txamount ${plus?'plus':'minus'}">${plus?'+':'−'}${fmt(t.amount)}<div style="font-size:9px;font-weight:500;color:var(--muted)">ر.ي</div></div>${editable?`<button class="smallbtn" data-edit="${esc(t.id)}">تعديل</button><button class="smallbtn danger" data-delete="${esc(t.id)}">حذف</button>`:''}</div>`;}
+function esc(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function goalCard(g){const pct=g.target>0?Math.min(100,Math.round(g.saved/g.target*100)):0;return `<div class="goal"><div class="goalrow"><div class="goalname">${esc(g.name)}</div><div class="goalamount">${fmt(g.saved)} / ${fmt(g.target)} ر.ي</div></div><div class="progress"><span style="width:${pct}%"></span></div><div class="goalfoot"><span>متبقي ${fmt(Math.max(0,g.target-g.saved))} ر.ي</span><span>${pct}%</span></div><div style="display:flex;gap:7px;margin-top:10px"><button class="smallbtn" data-contribute="${esc(g.id)}">إضافة ادخار</button><button class="smallbtn danger" data-goaldelete="${esc(g.id)}">حذف</button></div></div>`;}
+function render(){ $('balance').textContent=fmt(balance());$('incomeTotal').textContent=fmt(txIncome());$('expenseTotal').textContent=fmt(txExpense());$('owedTotal').textContent=fmt(owed());$('lentTotal').textContent=fmt(lent());
+ const m=monthTransactions(),net=sum(m,t=>t.type==='income'?t.amount:-t.amount);$('monthNet').textContent='صافي '+fmt(net)+' ر.ي';$('monthLabel').textContent='ملخص '+new Date().toLocaleDateString('ar',{month:'long',year:'numeric'});
+ const recent=[...data.transactions].sort((a,b)=>(b.created||b.date).localeCompare(a.created||a.date)).slice(0,5);$('recent').innerHTML=recent.length?recent.map(t=>txRow(t)).join(''):'<div class="empty">لا توجد عمليات بعد. أضف أول دخل أو مصروف.</div>';
+ $('historyList').innerHTML=renderHistory();
+ $('debtList').innerHTML=renderDebts();
+ $('goalsList').innerHTML=data.goals.length?data.goals.map(goalCard).join(''):'<div class="panel empty">لم تضف أهداف ادخار بعد.</div>';
+ $('homeGoals').innerHTML=data.goals.slice(0,2).map(goalCard).join('')||'<div class="panel empty">أضف هدفًا مثل شراء تلفون أو كمبيوتر.</div>';
+}
+function renderHistory(){const q=$('search').value.toLowerCase(),f=$('filter').value;const arr=[...data.transactions].filter(t=>(f==='all'||t.type===f)&&(`${t.title} ${t.category} ${t.note}`.toLowerCase().includes(q))).sort((a,b)=>(b.created||b.date).localeCompare(a.created||a.date));return arr.length?arr.map(t=>txRow(t,true)).join(''):'<div class="empty">لا توجد نتائج.</div>';}
+function renderDebts(){const arr=data.debts.filter(d=>d.kind===debtFilter);return arr.length?arr.map(d=>`<div class="listitem"><div style="flex:1"><strong>${esc(d.name)}</strong><div class="txmeta">${d.kind==='owed'?'عليّ':'لي'} · متبقي ${fmt(Math.max(0,d.amount-d.paid))} من ${fmt(d.amount)} ر.ي</div><div class="progress"><span style="width:${d.amount?Math.min(100,d.paid/d.amount*100):0}%"></span></div></div><div style="display:flex;flex-direction:column;gap:5px"><button class="smallbtn" data-pay="${esc(d.id)}">تسديد/تحصيل</button><button class="smallbtn danger" data-debtdelete="${esc(d.id)}">حذف</button></div></div>`).join(''):'<div class="empty">لا توجد سجلات في هذا القسم.</div>';}
+function showModal(title,content){$('modalTitle').textContent=title;$('modalBody').innerHTML=content;$('modalBack').classList.add('show');}
+function closeModal(){$('modalBack').classList.remove('show');$('modalBody').innerHTML='';}
+function field(label,name,type='text',placeholder='',required=true,extra=''){return `<div class="field"><label for="${name}">${label}</label><input id="${name}" name="${name}" type="${type}" placeholder="${placeholder}" ${required?'required':''} ${extra}></div>`;}
+function selectField(label,name,opts){return `<div class="field"><label for="${name}">${label}</label><select id="${name}" name="${name}">${opts.map(o=>`<option value="${esc(o)}">${esc(o)}</option>`).join('')}</select></div>`;}
+function openTransaction(type,existing=null){const isIncome=type==='income';const cats=data.categories[type]||CATS[type];showModal(existing?'تعديل العملية':isIncome?'إضافة دخل':'إضافة مصروف',`<form id="txForm">${field('المبلغ (ريال يمني)','amount','number','مثال: 1000',true,'min="1" step="1" inputmode="numeric"')}${field(isIncome?'مصدر الدخل':'وصف المصروف','title','text',isIncome?'مصروف يومي':'وجبة في الجامعة')}${selectField('التصنيف','category',cats)}${field('التاريخ','date','date',dateNow(),true,`value="${esc(existing?.date||dateNow())}"`)}<div class="field"><label for="note">ملاحظة (اختياري)</label><textarea id="note" rows="2"></textarea></div><button class="primary" type="submit">حفظ العملية</button></form>`);
+ if(existing){$('amount').value=existing.amount;$('title').value=existing.title;$('category').value=existing.category;$('note').value=existing.note||'';}
+ $('txForm').addEventListener('submit',e=>{e.preventDefault();const amount=Number($('amount').value);if(!Number.isSafeInteger(amount)||amount<=0||amount>1e12){toast('أدخل مبلغًا صحيحًا');return;}const obj={id:existing?.id||uid(),type,amount,title:$('title').value.trim().slice(0,100),category:$('category').value,date:$('date').value,note:$('note').value.trim().slice(0,500),created:existing?.created||new Date().toISOString()};if(!obj.title||!obj.date){toast('أكمل البيانات المطلوبة');return;}if(existing){data.transactions=data.transactions.map(t=>t.id===existing.id?obj:t);}else data.transactions.push(obj);closeModal();save();toast('تم حفظ العملية');});}
+function openDebt(){showModal('إضافة دين',`<form id="debtForm">${field('اسم الشخص أو الجهة','dname','text','مثال: صديقي')}${selectField('نوع الدين','kind',['owed','lent'].map(v=>v==='owed'?'دين عليّ':'دين لي'))}${field('المبلغ (ريال يمني)','damount','number','المبلغ',true,'min="1" step="1" inputmode="numeric"')}${field('التاريخ','ddate','date','',true,`value="${dateNow()}"`)}<button class="primary">حفظ الدين</button></form>`);$('debtForm').addEventListener('submit',e=>{e.preventDefault();const amount=Number($('damount').value);if(!Number.isSafeInteger(amount)||amount<=0||amount>1e12){toast('أدخل مبلغًا صحيحًا');return;}const kind=$('kind').value==='دين عليّ'?'owed':'lent';data.debts.push({id:uid(),name:$('dname').value.trim().slice(0,100),kind,amount,paid:0,date:$('ddate').value,payments:[]});closeModal();save();toast('تم تسجيل الدين');});}
+function openGoal(){showModal('هدف ادخار جديد',`<form id="goalForm">${field('اسم الهدف','gname','text','مثال: تلفون جديد')}${field('المبلغ المستهدف','gtarget','number','المبلغ',true,'min="1" step="1" inputmode="numeric"')}${field('المبلغ المدخر حاليًا','gsaved','number','0',false,'min="0" step="1" inputmode="numeric" value="0"')}<button class="primary">إنشاء الهدف</button></form>`);$('goalForm').addEventListener('submit',e=>{e.preventDefault();const target=Number($('gtarget').value),saved=Number($('gsaved').value||0),name=$('gname').value.trim().slice(0,100);if(!Number.isSafeInteger(target)||target<=0||!Number.isSafeInteger(saved)||saved<0||saved>target||!name){toast('تحقق من البيانات');return;}data.goals.push({id:uid(),name,target,saved});closeModal();save();toast('تم إنشاء الهدف');});}
+function backup(){try{const payload={app:'MerdoWallet',version:1,exportedAt:new Date().toISOString(),data};const blob=new Blob([JSON.stringify(payload)],{type:'application/json'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='MerdoWallet_Backup_'+dateNow()+'.json';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);toast('تم إنشاء النسخة الاحتياطية');}catch(e){toast('تعذر إنشاء النسخة');}}
+function restoreFile(file){if(!file||file.size>5*1024*1024){toast('الملف غير صالح أو أكبر من 5 ميجابايت');return;}const reader=new FileReader();reader.onload=()=>{try{const p=JSON.parse(reader.result);const d=p?.data;if(p?.app!=='MerdoWallet'||!d||!Array.isArray(d.transactions)||!Array.isArray(d.debts)||!Array.isArray(d.goals))throw Error('format');if(d.transactions.length>10000||d.debts.length>5000||d.goals.length>1000)throw Error('size');const validTx=d.transactions.every(t=>t&&typeof t.id==='string'&&['income','expense'].includes(t.type)&&Number.isSafeInteger(t.amount)&&t.amount>0&&typeof t.date==='string');const validDebt=d.debts.every(t=>t&&typeof t.id==='string'&&['owed','lent'].includes(t.kind)&&Number.isSafeInteger(t.amount)&&t.amount>0&&Number.isSafeInteger(t.paid)&&t.paid>=0&&t.paid<=t.amount);const validGoals=d.goals.every(g=>g&&typeof g.id==='string'&&typeof g.name==='string'&&Number.isSafeInteger(g.target)&&g.target>0&&Number.isSafeInteger(g.saved)&&g.saved>=0&&g.saved<=g.target);if(!validTx||!validDebt||!validGoals)throw Error('validation');if(!confirm('استعادة النسخة الاحتياطية ستستبدل بيانات التطبيق الحالية. هل تريد المتابعة؟'))return;data={transactions:d.transactions,debts:d.debts,goals:d.goals,categories:d.categories||{income:[...CATS.income],expense:[...CATS.expense]}};save();toast('تمت استعادة البيانات');}catch(e){toast('النسخة غير صالحة أو تالفة');}};reader.readAsText(file);}
+function csvExport(){const rows=[['النوع','العنوان','التصنيف','المبلغ','التاريخ','ملاحظة'],...data.transactions.map(t=>[t.type,t.title,t.category,t.amount,t.date,t.note||''])];const csv='\uFEFF'+rows.map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(',')).join('\r\n');const b=new Blob([csv],{type:'text/csv;charset=utf-8'}),u=URL.createObjectURL(b),a=document.createElement('a');a.href=u;a.download='MerdoWallet_Transactions_'+dateNow()+'.csv';a.click();URL.revokeObjectURL(u);}
+function nav(screen){document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('active',s.id===screen));document.querySelectorAll('.navbtn').forEach(b=>b.classList.toggle('active',b.dataset.nav===screen));}
+document.querySelectorAll('[data-nav]').forEach(b=>b.addEventListener('click',()=>nav(b.dataset.nav)));
+document.querySelectorAll('[data-action]').forEach(b=>b.addEventListener('click',()=>{const a=b.dataset.action;if(a==='income'||a==='expense')openTransaction(a);else if(a==='debt')openDebt();else openGoal();}));
+$('closeModal').addEventListener('click',closeModal);$('modalBack').addEventListener('click',e=>{if(e.target===$('modalBack'))closeModal();});
+$('backupTop').addEventListener('click',backup);$('backupBtn').addEventListener('click',backup);$('restoreBtn').addEventListener('click',()=>$('restoreFile').click());$('restoreFile').addEventListener('change',e=>{restoreFile(e.target.files[0]);e.target.value='';});
+$('clearBtn').addEventListener('click',()=>{if(confirm('هل أنت متأكد من حذف جميع البيانات نهائيًا؟ أنشئ نسخة احتياطية أولًا.')){data={transactions:[],debts:[],goals:[],categories:{income:[...CATS.income],expense:[...CATS.expense]}};save();toast('تم حذف البيانات');}});
+$('search').addEventListener('input',()=>{$('historyList').innerHTML=renderHistory();});$('filter').addEventListener('change',()=>{$('historyList').innerHTML=renderHistory();});
+$('addDebtBtn').addEventListener('click',openDebt);$('addGoalBtn').addEventListener('click',openGoal);$('exportCsv').addEventListener('click',csvExport);
+document.querySelectorAll('[data-debt-filter]').forEach(b=>b.addEventListener('click',()=>{debtFilter=b.dataset.debtFilter;document.querySelectorAll('[data-debt-filter]').forEach(x=>x.classList.toggle('active',x===b));$('debtList').innerHTML=renderDebts();}));
+document.addEventListener('click',e=>{const edit=e.target.closest('[data-edit]');if(edit){const t=data.transactions.find(x=>x.id===edit.dataset.edit);if(t)openTransaction(t.type,t);return;}
+ const del=e.target.closest('[data-delete]');if(del){if(confirm('حذف هذه العملية؟')){data.transactions=data.transactions.filter(t=>t.id!==del.dataset.delete);save();toast('تم حذف العملية');}return;}
+ const pay=e.target.closest('[data-pay]');if(pay){const d=data.debts.find(x=>x.id===pay.dataset.pay);if(!d)return;const remaining=d.amount-d.paid;if(remaining<=0){toast('هذا الدين مكتمل');return;}showModal(d.kind==='owed'?'تسديد دين':'تحصيل دين',`<form id="payForm">${field('المبلغ','payamount','number',String(remaining),true,`min="1" max="${remaining}" step="1" inputmode="numeric"`)}<button class="primary">تسجيل العملية</button></form>`);$('payForm').addEventListener('submit',ev=>{ev.preventDefault();const amount=Number($('payamount').value);if(!Number.isSafeInteger(amount)||amount<=0||amount>remaining){toast('المبلغ غير صحيح');return;}d.paid+=amount;d.payments=d.payments||[];d.payments.push({amount,date:dateNow()});closeModal();save();toast('تم تسجيل الدفع');});return;}
+ const dd=e.target.closest('[data-debtdelete]');if(dd){if(confirm('حذف سجل الدين؟')){data.debts=data.debts.filter(d=>d.id!==dd.dataset.debtdelete);save();toast('تم حذف الدين');}return;}
+ const contrib=e.target.closest('[data-contribute]');if(contrib){const g=data.goals.find(x=>x.id===contrib.dataset.contribute);if(!g)return;const remaining=g.target-g.saved;showModal('إضافة ادخار',`<form id="contribForm">${field('المبلغ','contribAmount','number',String(remaining),true,`min="1" max="${remaining}" step="1" inputmode="numeric"`)}<button class="primary">تحديث الهدف</button></form>`);$('contribForm').addEventListener('submit',ev=>{ev.preventDefault();const amount=Number($('contribAmount').value);if(!Number.isSafeInteger(amount)||amount<=0||amount>remaining){toast('المبلغ غير صحيح');return;}g.saved+=amount;closeModal();save();toast('تم تحديث الهدف');});return;}
+ const gd=e.target.closest('[data-goaldelete]');if(gd){if(confirm('حذف هدف الادخار؟')){data.goals=data.goals.filter(g=>g.id!==gd.dataset.goaldelete);save();toast('تم حذف الهدف');}}
+});
+safeLoad();render();
+</script>
+</body>
+</html>

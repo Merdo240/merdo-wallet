@@ -1,0 +1,6 @@
+{
+  "appId": "com.merdozone.wallet",
+  "appName": "Merdo Wallet",
+  "webDir": "www",
+  "bundledWebRuntime": false
+}
